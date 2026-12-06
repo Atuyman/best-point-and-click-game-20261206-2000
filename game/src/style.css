@@ -1,0 +1,46 @@
+/* Lowtide Light — page shell. The game itself is painted on the canvas; this
+   only centres it and keeps the 1280x480 frame intact at any window size. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #101c24;
+}
+
+main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc((100vh - 44px) * (1280 / 480)));
+  height: auto;
+  max-height: calc(100vh - 44px);
+  aspect-ratio: 1280 / 480;
+  background: #16303f;
+  border-radius: 6px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hint {
+  margin: 0;
+  color: #9db4bd;
+  font: 13px "Trebuchet MS", "Segoe UI", sans-serif;
+  text-align: center;
+}
